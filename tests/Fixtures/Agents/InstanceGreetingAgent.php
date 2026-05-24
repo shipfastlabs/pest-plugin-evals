@@ -26,12 +26,12 @@ final readonly class InstanceGreetingAgent implements Agent
         return "You are a greeting assistant. Always prefix your response with: {$this->greeting->prefix}";
     }
 
-    public function prompt(string $prompt, array $attachments = [], Lab|array|string|null $provider = null, ?string $model = null): AgentResponse
+    public function prompt(string $prompt, array $attachments = [], Lab|array|string|null $provider = null, ?string $model = null, ?int $timeout = null): AgentResponse
     {
         return new AgentResponse('test', "{$this->greeting->prefix} {$prompt}", new Usage(), new Meta());
     }
 
-    public function stream(string $prompt, array $attachments = [], Lab|array|string|null $provider = null, ?string $model = null): StreamableAgentResponse
+    public function stream(string $prompt, array $attachments = [], Lab|array|string|null $provider = null, ?string $model = null, ?int $timeout = null): StreamableAgentResponse
     {
         throw new \RuntimeException('Not implemented');
     }
